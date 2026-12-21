@@ -27,6 +27,7 @@ DetailerLogic is for solo and small mobile or shop detailers who price the car o
 - [How to price a ceramic coating](https://www.detailerlogic.com/ceramic-coating-pricing.html): Prep, install, and product, sold in tiers.
 - [How much to charge for pet hair removal](https://www.detailerlogic.com/pet-hair-removal-pricing.html): Priced by the hour as its own line.
 - [Interior detailing SOP](https://www.detailerlogic.com/interior-detailing-sop.html): Step-by-step interior process and checklist.
+- [Dilution ratio chart](https://www.detailerlogic.com/dilution-ratio-chart.html): Ounces of product per bottle size for common ratios, plus a mix calculator.
 
 ## About
 
