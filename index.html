@@ -755,7 +755,7 @@ a{color:inherit}
       <span class="disp price" style="font-size:clamp(2.4rem,4vw,3.6rem)">Ask Shaun</span>
       <span class="alt">Founding rate, set up by hand</span>
       <button class="btn dark" type="button" data-claim>Claim a Founding spot</button>
-      <a href="#shop" style="color:inherit;font-weight:600;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;padding:0 8px">Or join the Shop waitlist</a>
+      <a href="#shop" style="color:inherit;font-weight:600;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;padding:0 8px">Or see the Shop plan</a>
     </div>
   </div>
   <p class="ticket-note">Limited spots. Every setup is done by hand, so when they're gone, they're gone.</p>
@@ -776,17 +776,9 @@ a{color:inherit}
     </div>
     <div class="plan" id="shop">
       <span class="pn">Shop</span>
-      <span class="pp">$99<small>coming soon</small></span>
-      <span class="pd">2+ technicians. Tech logins, job assignment, QC sign-off with a photo report.</span>
-      <button class="btn" type="button" id="sw-open">Join the waitlist</button>
-      <form class="sw-form" id="sw-form">
-        <div><label for="sw-email">Email</label><input id="sw-email" type="email" required autocomplete="email" placeholder="you@yourshop.com"></div>
-        <div><label for="sw-biz">Shop name</label><input id="sw-biz" type="text" autocomplete="organization"></div>
-        <div><label for="sw-techs">Technicians</label><input id="sw-techs" type="number" min="1" max="999" inputmode="numeric"></div>
-        <input id="sw-website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" class="hp">
-        <button class="btn" type="submit" id="sw-submit">Add me</button>
-        <p class="sw-msg" id="sw-msg" role="status"></p>
-      </form>
+      <span class="pp">$99<small>a month</small></span>
+      <span class="pd">Unlimited technicians. Tech logins, job assignment, per-tech pay, chemical tracking with low-stock alerts. First access to every new feature we build.</span>
+      <a class="btn" href="https://app.detailerlogic.com/?signup">Start free</a>
     </div>
   </div>
   <p class="fee-note">Every plan starts with 14 days of Pro, no card. Cancel anytime. Card payments go straight to your own Stripe account. DetailerLogic charges 0% on card payments. Stripe's own processing fee applies, and that goes to Stripe, not us. <a href="/terms-of-service.html">Terms</a></p>
@@ -917,23 +909,10 @@ a{color:inherit}
   }
   $('d-price').addEventListener('input',hr); $('d-hours').addEventListener('input',hr); hr();
 
-  // shop waitlist (saves to the app's shop_leads)
-  var SW_API=/(^|\.)detailerlogic\.com$/.test(location.hostname)?'https://app.detailerlogic.com/api/shop-interest':'https://detail-logic-staging.vercel.app/api/shop-interest';
-  var opened=0;
-  $('sw-open').addEventListener('click',function(){this.style.display='none';$('sw-form').style.display='grid';opened=Date.now();$('sw-email').focus();});
-  function openShop(){var el=$('shop'); if(!el) return; el.scrollIntoView({behavior:'smooth',block:'center'}); var b=$('sw-open'); if(b&&b.style.display!=='none') b.click();}
+  // #shop link: scroll to the Shop plan
+  function openShop(){var el=$('shop'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'});}
   if(location.hash==='#shop') setTimeout(openShop,150);
   window.addEventListener('hashchange',function(){ if(location.hash==='#shop') openShop(); });
-  $('sw-form').addEventListener('submit',async function(e){
-    e.preventDefault(); var btn=$('sw-submit'), msg=$('sw-msg'); btn.disabled=true; btn.textContent='Saving…';
-    try{
-      var r=await fetch(SW_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:$('sw-email').value,biz:$('sw-biz').value,techs:$('sw-techs').value,website:$('sw-website').value,t:Date.now()-opened})});
-      var j={}; try{j=await r.json()}catch(x){}
-      if(!r.ok||!j.ok) throw new Error(j.error||'Could not save right now. Email support@detailerlogic.com and we\'ll add you.');
-      msg.textContent='You\'re on the list. We\'ll reach out before Shop launches, with founding pricing locked in.'; msg.style.display='block';
-      Array.prototype.forEach.call(this.querySelectorAll('div,button'),function(x){x.style.display='none'});
-    }catch(x){msg.textContent=x.message;msg.style.display='block';btn.disabled=false;btn.textContent='Add me';}
-  });
 
   // reveals
   if('IntersectionObserver' in window){
