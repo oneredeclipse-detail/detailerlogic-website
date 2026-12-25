@@ -2,17 +2,17 @@
 
 > DetailerLogic Pro is a quoting, booking, payment, and rebooking web app for auto and boat detailers. It prices each job from the detailer's hourly rate, the vehicle's size, and the condition of the inside and outside, graded separately. Built by Shaun La Bate, a detailer with 31 years in the trade and owner of Impact Detailing in Bensalem, Pennsylvania.
 
-DetailerLogic is for solo and small mobile or shop detailers who price the car or boat in front of them. It is not a crew-dispatch, inventory, payroll, or PPF/wrap shop platform.
+DetailerLogic is for solo and small mobile or shop detailers who price the car or boat in front of them. Shops with technicians can use the Shop plan (a login per tech, per-tech pay, Start/Finish timing). It is not a crew-dispatch, inventory, payroll, or PPF/wrap shop platform.
 
 ## Product
 
 - [DetailerLogic Pro](https://www.detailerlogic.com/): Marketing site and product overview. 14-day Pro trial, no card required.
 - [Open the app](https://app.detailerlogic.com/): The web app. Runs in the phone or desktop browser; add it to the home screen on iPhone or Android.
-- [Compare detailing apps](https://www.detailerlogic.com/compare.html): Side-by-side comparison of DetailerLogic, Jobber, Urable, Mobile Tech RX, OrbisX, and DetailerMade, with published prices and who each one fits.
+- [Compare detailing apps](https://www.detailerlogic.com/compare.html): Side-by-side comparison of DetailerLogic, Jobber, QuoteIQ, Urable, Mobile Tech RX, OrbisX, and DetailerMade, with published prices and who each one fits.
 
 ## Pricing
 
-- Core: $29.95 per month. Pro: $59 per month, or $497 per year.
+- Core: $29.95 per month. Pro: $59 per month, or $497 per year. Shop: $99 per month, with unlimited technician logins.
 - 14-day Pro trial, no credit card. Cancel anytime.
 - Card payments go to the detailer's own Stripe account. DetailerLogic charges 0% on card payments (no DetailerLogic fee on any plan). Stripe's own processing fee applies, and that goes to Stripe, not DetailerLogic.
 - Setup help: send a price sheet and past-client list and DetailerLogic will load them within 24 hours.
